@@ -200,17 +200,8 @@ dials = ''.join([
          '0 (or −⅓ in bright sun)', 'Your dial was turned UP in 78% of your shots. That is why the skies came out white. Leave it at 0.'),
 ])
 
-settings = [
-    ('Exposure compensation dial', 'Set to 0', 'Top right dial'),
-    ('Dynamic range', 'DR AUTO', 'MENU → Image Quality Setting → Dynamic Range'),
-    ('Histogram on screen', 'ON', 'MENU → Screen Set-up → Display Custom Setting → Histogram'),
-    ('Minimum shutter speed', '1/250, Max ISO 6400', 'MENU → Shooting Setting → ISO Auto Setting'),
-    ('Face / eye detection', 'Face ON, Eye Auto', 'MENU → AF/MF Setting → Face/Eye Detection Setting'),
-    ('Image quality', 'FINE + RAW', 'MENU → Image Quality Setting → Image Quality'),
-    ('White balance', 'Auto White Priority', 'Q button → WB'),
-    ('Grid + level', 'Grid 9 + Electronic Level', 'MENU → Screen Set-up → Display Custom Setting'),
-    ('Lens hood', 'On, always', 'Needs the AR-X100 adapter ring'),
-]
+from setup_data import ESSENTIAL
+settings = [(n, v, path.replace(' (also in the Q menu)', '').replace('MENU → SET UP → ', 'MENU → SET UP → ')) for _, n, v, path, _, _ in ESSENTIAL]
 srows = ''.join(f'<tr><td class="ck">☐</td><td><b>{a}</b></td><td>{b}</td><td class="path">{c}</td></tr>' for a, b, c in settings)
 
 html = f'''<!doctype html><html><head><meta charset="utf-8"><title>X100VI · Lesson 1</title>
@@ -240,8 +231,8 @@ svg {{ width: 100%; height: auto; display: block; }}
 .dial h3 {{ text-align: center; }}
 .dial p {{ margin: 2px 0; font-size: 10.5pt; }}
 .now {{ text-align: center; color: {OR}; }}
-table {{ border-collapse: collapse; width: 100%; font-size: 10.5pt; }}
-td, th {{ border-bottom: 1px solid #DEE2E6; padding: 4px 6px; vertical-align: top; text-align: left; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 9.5pt; }}
+td, th {{ border-bottom: 1px solid #DEE2E6; padding: 3px 5px; vertical-align: top; text-align: left; }}
 th {{ background: #F8F9FA; }}
 .ck {{ width: 18px; font-size: 13pt; }}
 .path {{ color: #495057; }}
@@ -280,7 +271,7 @@ Now you choose how blurry the background is and the camera does the rest. Most X
 </div>
 
 <div class="page">
-<h2>Set these once (10 minutes, tonight)</h2>
+<h2>Set these 10 once (tonight)</h2>
 <p>These fix the mistakes from your first 764 photos: white skies, blurry kids, crooked horizons and orange indoor shots.</p>
 <table><tr><th></th><th>Setting</th><th>Set to</th><th>Where</th></tr>{srows}</table>
 <h2 style="margin-top:18px">Homework: one 30-minute walk</h2>
@@ -289,7 +280,7 @@ Now you choose how blurry the background is and the camera does the rest. Most X
 <li>Photograph one subject (a flower, a chair, a person) at <b>f/2, f/4 and f/8</b>. At home, compare the backgrounds.</li>
 <li>In bright sun, take the same shot with the exposure dial at <b>0</b>, then at <b>−⅔</b>. Look at the sky.</li>
 <li>For every person: one shot as usual, then <b>two steps closer and crouched</b> to their eye level.</li>
-<li>Put the photos in <b>iCloud Drive → Fuji → Inbox</b> and tell Claude "new photos". You'll get a review and the next lesson.</li>
+<li>Put the card in the MacBook Pro. When "Fuji import done" pops up, tell Claude <b>"review my new Fuji photos"</b>. You'll get a review and the next lesson.</li>
 </ol>
 <div class="box"><b>Three habits worth more than any setting:</b> get two steps closer · get down to the kids' eye level · take 3 shots, then change something (angle, distance, vertical).</div>
 <p class="small">Diagrams are simplified drawings for learning. The official numbered diagrams are in Fujifilm's X100VI manual:

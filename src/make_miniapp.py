@@ -5,19 +5,26 @@ import make_guide as G  # builds top/front/back/dials/settings
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'miniapp')
 os.makedirs(OUT, exist_ok=True)
 
-checks = ''.join(
-    f'<label class="chk"><input type="checkbox" data-k="s{i}"><span class="tick"></span>'
-    f'<span class="ct"><b>{H.escape(a)}</b> → {H.escape(b)}<small>{H.escape(c)}</small></span></label>'
-    for i, (a, b, c) in enumerate(G.settings))
+from setup_data import SETUP, ESSENTIAL
+
+def item(it, lesson=False):
+    k, name, val, path, why, _ = it
+    return (f'<label class="chk"><input type="checkbox" data-k="u:{k}"{' data-l="1"' if lesson else ''}><span class="tick"></span>'
+            f'<span class="ct"><b>{H.escape(name)}</b> → <span class="val">{H.escape(val)}</span>'
+            f'<small>{H.escape(path)}</small><em>{H.escape(why)}</em></span></label>')
+
+checks = ''.join(item(it, True) for it in ESSENTIAL)
+nsetup = sum(len(i) for _, i in SETUP)
+setup_html = ''.join(f'<h2>{H.escape(g)}</h2>' + ''.join(item(it) for it in items) for g, items in SETUP)
 
 hw = [
     'Set the four dials to auto (see "Top") and do the settings above.',
     'Photograph one subject at <b>f/2, f/4 and f/8</b>. At home, compare the backgrounds.',
     'In bright sun, take the same shot with the exposure dial at <b>0</b>, then at <b>−⅔</b>. Look at the sky.',
     'For every person: one shot as usual, then <b>two steps closer and crouched</b> to their eye level.',
-    'Send the best 10–30 to Matthew <b>as files</b> (see "Send photos") and write "review my photos".',
+    'Put the card in the MacBook Pro, wait for "Fuji import done", then tell Claude <b>"review my new Fuji photos"</b>.',
 ]
-hws = ''.join(f'<label class="chk"><input type="checkbox" data-k="h{i}"><span class="tick"></span><span class="ct">{t}</span></label>'
+hws = ''.join(f'<label class="chk"><input type="checkbox" data-k="h{i}" data-l="1"><span class="tick"></span><span class="ct">{t}</span></label>'
               for i, t in enumerate(hw))
 
 def fig(svg, cap):
@@ -70,6 +77,8 @@ h3 {{ margin: 6px 0 2px; font-size: 16px; }}
 .chk input:checked + .tick {{ background: var(--acc); border-color: var(--acc); }}
 .chk input:checked + .tick::after {{ content: "✓"; color: #fff; display: block; text-align: center; font-weight: 800; line-height: 20px; }}
 .chk input:checked ~ .ct {{ opacity: .55; }}
+.ct em {{ display: block; font-style: normal; font-size: 13px; margin-top: 3px; }}
+.val {{ color: var(--acc); font-weight: 700; }}
 .ct small {{ display: block; color: var(--hint); font-size: 13px; }}
 .prog {{ height: 8px; border-radius: 9px; background: var(--card); overflow: hidden; margin: 6px 0; }}
 .prog i {{ display: block; height: 100%; background: var(--acc); width: 0; transition: width .3s; }}
@@ -90,7 +99,8 @@ ol.steps {{ padding-left: 22px; }} ol.steps li {{ margin: 6px 0; }}
 <h1>Camera lessons</h1>
 <p class="lead">One lesson a week. Do the homework, send Matthew your photos, get a review and the next lesson.</p>
 <a class="card" href="#l1"><span class="pill" id="l1pill">Now</span><b>1 · The four dials</b><small>Where everything is, full auto, the 9 settings to fix</small></a>
-<a class="card" href="#send"><b>📤 Send photos for review</b><small>How to send them so Matthew can see your settings</small></a>
+<a class="card" href="#setup"><span class="pill" id="setpill">0/{nsetup}</span><b>⚙️ Camera setup</b><small>Every setting to change once, incl. RAW, with the exact menu path</small></a>
+<a class="card" href="#send"><b>📤 Photos and reviews</b><small>Card into the Pro → iCloud → review</small></a>
 <div class="card off"><b>2 · Focus for moving kids</b><small>Unlocks after Lesson 1 homework</small></div>
 <div class="card off"><b>3 · Light</b><small>Golden hour, backlight, window light</small></div>
 <div class="card off"><b>4 · Film simulations</b><small>Classic Chrome, Classic Neg, your own recipe</small></div>
@@ -124,7 +134,7 @@ ol.steps {{ padding-left: 22px; }} ol.steps li {{ margin: 6px 0; }}
 You choose the background blur and the camera does the rest.</div>
 
 <h2 id="l1-set">Set these once (10 minutes)</h2>
-<p class="small">These fix the mistakes in your first 764 photos: white skies, blurry kids, crooked horizons, orange indoor shots. Tap to tick.</p>
+<p class="small">The 10 that fix the mistakes in your first 764 photos: white skies, blurry kids, crooked horizons, orange indoor shots. Tap to tick. <a href="#setup">All {nsetup} settings ›</a></p>
 <div class="prog"><i id="pset"></i></div>
 {checks}
 
@@ -135,26 +145,38 @@ You choose the background blur and the camera does the rest.</div>
 <p class="small">Drawings are simplified for learning. Official numbered diagrams: Fujifilm X100VI manual → Before You Begin → Parts of the Camera.</p>
 </section>
 
+<!-- SETUP -->
+<section class="view" id="v-setup">
+<div class="kick">Do once · about 20 minutes</div>
+<h1>Camera setup</h1>
+<p class="lead">Everything to change once, grouped the way the camera menu is. Press <b>MENU/OK</b> to open the menu,
+move with the focus stick, press MENU/OK to choose. Ticks here and in Lesson 1 are shared.</p>
+<div class="prog"><i id="pall"></i></div>
+<div class="box"><b>Where is RAW?</b> MENU → IMAGE QUALITY SETTING → IMAGE QUALITY → <b>FINE+RAW</b>.
+Faster: press <b>Q</b> and pick IMAGE QUALITY.</div>
+{setup_html}
+<p class="small">Menu names as printed in Fujifilm's X100VI owner's manual. If your camera shows something slightly different,
+update the firmware: MENU → SET UP → USER SETTING → FIRMWARE UPGRADE shows the current version.</p>
+</section>
+
 <!-- SEND -->
 <section class="view" id="v-send">
-<div class="kick">Homework</div>
-<h1>Send photos for review</h1>
-<p class="lead">Matthew reads the settings saved inside each photo (shutter, aperture, ISO, exposure dial) to tell you what went wrong.
-That only works if Telegram doesn't compress them.</p>
-<h2>Once: camera setting</h2>
-<p>Your camera's photos are about 20 MB each, too big for a Telegram bot. Let the camera send a small 3 MP copy to your phone instead.
-The full-size original stays on the card for the Mac.</p>
-<label class="chk"><input type="checkbox" data-k="c0"><span class="tick"></span><span class="ct"><b>Resize Image for Smartphone → ON (3M)</b>
-<small>MENU → Network/USB Setting → Bluetooth/Smartphone Setting</small></span></label>
-<h2>Every time, in Matthew's chat</h2>
+<div class="kick">After every shoot</div>
+<h1>Photos and reviews</h1>
+<h2>Full review (the main way)</h2>
 <ol class="steps">
-<li>Tap <b>📎</b> (the paperclip).</li>
-<li>Tap <b>File</b> at the bottom. <b>Not</b> Gallery.</li>
-<li>Choose <b>Photo or Video</b>, pick 10–30 shots from the camera, send.</li>
-<li>Write <b>"review my photos"</b>.</li>
+<li>Put the SD card in the <b>MacBook Pro</b>.</li>
+<li>Wait for the <b>"Fuji import done"</b> notification. New photos go to <b>iCloud Drive › Fuji › Shoots › date</b>
+and sync to your phone (Files app).</li>
+<li>Eject the card. The photos stay on it until you format it in the camera.</li>
+<li>Tell Claude on the Pro: <b>"review my new Fuji photos"</b>. You get sorting, what works, what to fix,
+retouched keepers and the next lesson.</li>
 </ol>
-<div class="box"><b>Why not Gallery?</b> Gallery shrinks the photo and deletes the camera settings. The review gets much weaker.</div>
-<div class="box blue">You get back: what works, what to fix, the settings that caused it, and which of the shots are keepers.</div>
+<div class="box">Format the card in the camera only <b>after</b> you've seen "Fuji import done":
+MENU → SET UP → USER SETTING → FORMAT.</div>
+<h2>Quick check from the phone (optional)</h2>
+<p>Only if the photos are already on your phone (XApp with RESIZE IMAGE FOR SMARTPHONE → ON). In Matthew's chat: 📎 → <b>File</b>
+(not Gallery), pick the shots, write <b>"review my photos"</b>. Gallery strips the camera settings, and full-size 20 MB files are too big for the bot.</p>
 <p><a class="card" href="#" onclick="openChat();return false"><b>Open Matthew's chat ›</b></a></p>
 </section>
 </main>
@@ -173,22 +195,27 @@ function save(s) {{ const j = JSON.stringify(s); localStorage.setItem('x100', j)
 let state = {{}};
 const boxes = [...document.querySelectorAll('.chk input')];
 function prog() {{
-  for (const [p, id] of [['s','pset'],['h','phw']]) {{
-    const b = boxes.filter(x => x.dataset.k[0] === p);
-    document.getElementById(id).style.width = (100 * b.filter(x => x.checked).length / b.length) + '%';
-  }}
-  const lb = boxes.filter(x => 'sh'.includes(x.dataset.k[0])); const done = lb.filter(x => x.checked).length;
+  const bar = (id, list) => document.getElementById(id).style.width = (100 * list.filter(x => x.checked).length / list.length) + '%';
+  const uniq = sel => {{ const m = {{}}; boxes.filter(sel).forEach(x => m[x.dataset.k] = x); return Object.values(m); }};
+  bar('pset', boxes.filter(x => x.dataset.l && x.dataset.k.startsWith('u:')));
+  bar('phw', boxes.filter(x => x.dataset.k[0] === 'h'));
+  const lb = boxes.filter(x => x.dataset.l); const done = lb.filter(x => x.checked).length;
   document.getElementById('l1pill').textContent = done === lb.length ? 'Done ✓' : done ? done + '/' + lb.length : 'Now';
+  const all = uniq(x => x.dataset.k.startsWith('u:')); const d2 = all.filter(x => x.checked).length;
+  bar('pall', all);
+  document.getElementById('setpill').textContent = d2 === all.length ? 'Done ✓' : d2 + '/' + all.length;
 }}
 load(s => {{ state = s || {{}}; boxes.forEach(b => b.checked = !!state[b.dataset.k]); prog(); }});
 boxes.forEach(b => b.addEventListener('change', () => {{
-  state[b.dataset.k] = b.checked; save(state); prog();
+  state[b.dataset.k] = b.checked;
+  boxes.forEach(o => {{ if (o.dataset.k === b.dataset.k) o.checked = b.checked; }});
+  save(state); prog();
   if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
 }}));
 // ---- routing
 function route() {{
   const h = location.hash.slice(1) || 'home';
-  const v = h.startsWith('l1') ? 'l1' : (h === 'send' ? 'send' : 'home');
+  const v = h.startsWith('l1') ? 'l1' : (['send','setup'].includes(h) ? h : 'home');
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   if (h.startsWith('l1-')) {{ const el = document.getElementById(h); if (el) el.scrollIntoView({{behavior:'smooth'}}); }}
   else window.scrollTo(0, 0);
