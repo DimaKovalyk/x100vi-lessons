@@ -1,0 +1,50 @@
+# Lesson 4 film recipes for the X100VI (X-Trans V). Settings from Fuji X Weekly (Ritchie Roesch), checked 2026-12-09.
+# Rows are in the order you meet them in EDIT/CHECK; names as printed in the X100VI manual.
+FIELDS = ['FILM SIMULATION', 'GRAIN EFFECT', 'COLOR CHROME EFFECT', 'COLOR CHROME FX BLUE', 'WHITE BALANCE',
+          'DYNAMIC RANGE', 'TONE CURVE', 'COLOR', 'SHARPNESS', 'HIGH ISO NR', 'CLARITY']
+
+def R(slot, key, name, group, best, url, ev, *vals):
+    return dict(slot=slot, key=key, name=name, group=group, best=best, url=url, ev=ev, rows=list(zip(FIELDS, vals)))
+
+RECIPES = [
+ R('C1', 'portra400', 'Kodak Portra 400 v2', 'cy',
+   'Golden hour, people, vineyards, warm stone. The everyday favourite.',
+   'https://fujixweekly.com/2022/12/16/kodak-portra-400-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/', '+⅓ to +1',
+   'CLASSIC CHROME', 'STRONG, SMALL', 'STRONG', 'OFF', 'COLOR TEMPERATURE 5200K, R +1 B −6', 'DR400',
+   'HIGHLIGHTS 0, SHADOWS −2', '+2', '−2', '−4', '−2'),
+ R('C2', 'kodachrome64', 'Kodachrome 64', 'cy',
+   'Bright midday sun, deep blue sea and sky, Paphos harbour.',
+   'https://fujixweekly.com/2022/11/28/kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe/', '0 to +⅔',
+   'CLASSIC CHROME', 'WEAK, SMALL', 'STRONG', 'OFF', 'DAYLIGHT, R +2 B −5', 'DR200',
+   'HIGHLIGHTS 0, SHADOWS +0.5', '+2', '+1', '−4', '+3'),
+ R('C3', 'pacific', 'Pacific Blues', 'cy',
+   'Beach days, whitewashed walls, the sea. Modelled on famous Positano summer photos.',
+   'https://fujixweekly.com/2022/12/06/pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe/', '+⅔ to +1',
+   'CLASSIC Neg.', 'STRONG, LARGE', 'STRONG', 'WEAK', 'COLOR TEMPERATURE 5800K, R +1 B −3', 'DR400',
+   'HIGHLIGHTS −2, SHADOWS +3', '+4', '−2', '−4', '−3'),
+ R('C4', 'gold200', 'Kodak Gold 200', 'cy',
+   'Sunny everyday snaps with a nostalgic 90s holiday feel.',
+   'https://fujixweekly.com/2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/', '+⅔ to +1',
+   'CLASSIC CHROME', 'STRONG, SMALL', 'WEAK', 'OFF', 'DAYLIGHT, R +4 B −5', 'DR400',
+   'HIGHLIGHTS −1.5, SHADOWS +0.5', '+3', '−2', '−4', '−2'),
+ R('C5', 'ultramax', 'Kodak Ultramax 400', 'bp',
+   'Daytime city walks, the Danube, Parliament, cosy cafés. Works almost anywhere.',
+   'https://fujixweekly.com/2023/01/17/kodak-ultramax-400-a-film-simulation-recipe-for-the-fujifilm-x-t5-x-trans-v/', '+⅓ to +1',
+   'CLASSIC CHROME', 'STRONG, LARGE', 'WEAK', 'OFF', 'AUTO, R +1 B −5', 'AUTO',
+   'HIGHLIGHTS +1, SHADOWS +1', '+4', '0', '−4', '+3'),
+ R('C6', 'cinestill', 'CineStill 800T', 'bp',
+   'The Christmas-market recipe: lights glow with soft halos, shadows go teal, like a film still.',
+   'https://fujixweekly.com/2024/04/16/cinestill-800t-fujifilm-x-trans-v-film-simulation-recipe/', '−⅓ to +⅔',
+   'ETERNA/CINEMA', 'STRONG, LARGE', 'STRONG', 'WEAK', 'FLUORESCENT LIGHT-3, R −6 B −4', 'DR400',
+   'HIGHLIGHTS 0, SHADOWS +2', '+4', '−3', '−4', '−5'),
+ R('C7', 'natura', 'Fujicolor Natura 1600', 'bp',
+   'Night crowds and lights with big grain and a moody, muted feel.',
+   'https://fujixweekly.com/2024/02/29/fujicolor-natura-1600-fujifilm-x-t5-x-trans-v-film-simulation-recipe/', '+⅓ to +1',
+   'CLASSIC Neg.', 'STRONG, LARGE', 'STRONG', 'WEAK', 'COLOR TEMPERATURE 5500K, R −1 B −2', 'DR400',
+   'HIGHLIGHTS −1.5, SHADOWS +1.5', '−2', '−2', '−4', '−4'),
+ R('spare', 'cinestill2', 'CineStill 800T v2', 'bp',
+   'Blue hour and dusk, a cooler cinematic look. Swap it into C4 before the trip if you prefer it.',
+   'https://fujixweekly.com/2026/09/29/cinestill-800t-v2-a-fujifilm-recipes-for-x-trans-v-cameras/', '−⅓ to +⅓',
+   'REALA ACE', 'STRONG, SMALL', 'OFF', 'OFF', 'COLOR TEMPERATURE 4500K, R −1 B −3', 'DR200',
+   'HIGHLIGHTS +2, SHADOWS 0', '+4', '−1', '−4', '−3'),
+]

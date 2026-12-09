@@ -14,6 +14,21 @@ def item(it, lesson=False):
             f'<small>{H.escape(path)}</small><em>{H.escape(why)}</em></span></label>')
 
 checks = ''.join(item(it, True) for it in ESSENTIAL)
+
+from recipes_data import RECIPES
+def recipe(r):
+    rows = ''.join(f'<tr><th>{H.escape(k)}</th><td>{H.escape(v)}</td></tr>' for k, v in r['rows'])
+    slot = r['slot']; tag = slot if slot != 'spare' else 'Spare'
+    save = (f'<label class="chk"><input type="checkbox" data-k="r:{r["key"]}"{' data-r="1"' if slot != 'spare' else ''}><span class="tick"></span>'
+            f'<span class="ct"><b>Saved in {tag}</b><small>Name it "{H.escape(r["name"])}" with EDIT CUSTOM NAME</small></span></label>')
+    return (f'<details class="rc"><summary><span class="slot">{tag}</span><b>{H.escape(r["name"])}</b>'
+            f'<small>{H.escape(r["best"])}</small></summary>'
+            f'<table class="rt">{rows}<tr><th>ISO dial</th><td>A (Auto up to 6400, as in your setup)</td></tr>'
+            f'<tr><th>Exposure dial</th><td>{H.escape(r["ev"])}</td></tr></table>{save}'
+            f'<p class="small">Recipe: Fuji X Weekly · <a href="{r["url"]}" target="_blank">original page ›</a></p></details>')
+cy = ''.join(recipe(r) for r in RECIPES if r['group'] == 'cy')
+bp = ''.join(recipe(r) for r in RECIPES if r['group'] == 'bp')
+
 nsetup = sum(len(i) for _, i in SETUP)
 setup_html = ''.join(f'<h2>{H.escape(g)}</h2>' + ''.join(item(it) for it in items) for g, items in SETUP)
 
@@ -79,6 +94,16 @@ h3 {{ margin: 6px 0 2px; font-size: 16px; }}
 .chk input:checked ~ .ct {{ opacity: .55; }}
 .ct em {{ display: block; font-style: normal; font-size: 13px; margin-top: 3px; }}
 .val {{ color: var(--acc); font-weight: 700; }}
+.rc {{ background: var(--card); border-radius: 12px; margin: 9px 0; padding: 0 12px; }}
+.rc summary {{ list-style: none; padding: 12px 0; cursor: pointer; }}
+.rc summary::-webkit-details-marker {{ display: none; }}
+.rc summary b {{ font-size: 17px; }} .rc summary small {{ display: block; color: var(--hint); font-size: 13px; margin-left: 46px; }}
+.slot {{ display: inline-block; width: 38px; margin-right: 8px; text-align: center; border-radius: 8px; background: var(--acc); color: #fff;
+  font-weight: 800; font-size: 14px; padding: 2px 0; }}
+.rt {{ width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 6px; }}
+.rt th {{ text-align: left; color: var(--hint); font-weight: 600; font-size: 12px; padding: 5px 8px 5px 0; vertical-align: top; width: 42%; }}
+.rt td {{ padding: 5px 0; font-weight: 700; border-bottom: 1px solid rgba(128,128,128,.15); }}
+.rc .chk {{ background: var(--bg); }}
 .ct small {{ display: block; color: var(--hint); font-size: 13px; }}
 .prog {{ height: 8px; border-radius: 9px; background: var(--card); overflow: hidden; margin: 6px 0; }}
 .prog i {{ display: block; height: 100%; background: var(--acc); width: 0; transition: width .3s; }}
@@ -103,7 +128,7 @@ ol.steps {{ padding-left: 22px; }} ol.steps li {{ margin: 6px 0; }}
 <a class="card" href="#send"><b>📤 Photos and reviews</b><small>Card into the Pro → iCloud → review</small></a>
 <div class="card off"><b>2 · Focus for moving kids</b><small>Unlocks after Lesson 1 homework</small></div>
 <div class="card off"><b>3 · Light</b><small>Golden hour, backlight, window light</small></div>
-<div class="card off"><b>4 · Film simulations</b><small>Classic Chrome, Classic Neg, your own recipe</small></div>
+<a class="card" href="#l4"><span class="pill" id="l4pill">0/7</span><b>4 · Film recipes</b><small>Cyprus and Budapest Christmas looks, saved to C1–C7</small></a>
 <div class="card off"><b>5 · Composition</b><small>Closer, lower, thirds, layers</small></div>
 <div class="card off"><b>6 · Editing in Lightroom</b><small>RAW basics on your best shots</small></div>
 </section>
@@ -143,6 +168,47 @@ You choose the background blur and the camera does the rest.</div>
 {hws}
 <div class="box"><b>Three habits worth more than any setting:</b> two steps closer · down to the kids' eye level · 3 shots, then change something.</div>
 <p class="small">Drawings are simplified for learning. Official numbered diagrams: Fujifilm X100VI manual → Before You Begin → Parts of the Camera.</p>
+</section>
+
+<!-- LESSON 4 -->
+<section class="view" id="v-l4">
+<div class="kick">Lesson 4 · early, for Budapest</div>
+<h1>Film recipes</h1>
+<p class="lead">A recipe is a set of in-camera settings that makes your JPEGs look like a classic film: colour, contrast and grain baked in,
+no editing. Your RAW file stays neutral, so you can always change your mind in Lightroom.</p>
+<nav class="chips"><a href="#l4-save">How to save</a><a href="#l4-cy">☀️ Cyprus</a><a href="#l4-bp">🎄 Budapest</a><a href="#l4-tips">Tips</a></nav>
+
+<h2 id="l4-save">Save a recipe into a slot (C1–C7)</h2>
+<label class="chk"><input type="checkbox" data-k="r:auto"><span class="tick"></span><span class="ct"><b>First, once: AUTO UPDATE CUSTOM SETTING → DISABLE</b>
+<small>MENU → IMAGE QUALITY SETTING → AUTO UPDATE CUSTOM SETTING</small><em>Otherwise any setting you change while shooting quietly rewrites the recipe.</em></span></label>
+<ol class="steps">
+<li>MENU → IMAGE QUALITY SETTING → <b>EDIT/SAVE CUSTOM SETTING</b>.</li>
+<li>Pick the slot (for example <b>C1</b>) and press MENU/OK. For an empty slot choose <b>CREATE NEW</b>, OK.</li>
+<li>Choose <b>EDIT/CHECK</b>. You get a list of settings.</li>
+<li>Go down the list and set each line exactly as in the recipe card below. Press MENU/OK on an item, change it, MENU/OK again.</li>
+<li><b>WHITE BALANCE:</b> pick the option (e.g. COLOR TEMPERATURE, then turn the rear dial to 5200K), press MENU/OK,
+then move the focus stick until the screen reads the recipe's <b>R</b> and <b>B</b> numbers. MENU/OK.</li>
+<li>Last: <b>EDIT CUSTOM NAME</b>, type the recipe name, SET. Tick "Saved" on the card.</li>
+</ol>
+<div class="box blue"><b>To use one:</b> press <b>Q</b> → SELECT CUSTOM SETTING → pick C1–C7. The name shows on screen.
+To go back to your normal setup, choose NOTHING SELECTED.</div>
+
+<h2 id="l4-cy">☀️ Cyprus: sea, villages, vineyards</h2>
+{cy}
+<h2 id="l4-bp">🎄 Budapest Christmas: markets, lights, blue hour</h2>
+{bp}
+
+<h2 id="l4-tips">Tips</h2>
+<div class="box"><b>The exposure dial.</b> These recipes want +⅓ to +1, unlike Lesson 1. They're built with darker highlights,
+so they can take it. Watch the histogram: if it piles up against the right edge, go back to 0.</div>
+<ul class="steps">
+<li><b>DR400 needs ISO 500+</b> and DR200 needs 250+. In bright sun the camera raises ISO by itself. That's fine.</li>
+<li><b>Clarity</b> makes the camera pause about a second after each shot, and is switched off in burst mode. Normal.</li>
+<li><b>Christmas markets at night:</b> aperture ring at <b>f/2</b>, ISO A, C6 (CineStill 800T). Put people in front of the stalls' lights.</li>
+<li><b>Snow:</b> exposure dial <b>+⅔</b>, or the camera makes white snow grey.</li>
+<li><b>Homework:</b> one day, one recipe, no switching. Then try a different one the next day and compare.</li>
+</ul>
+<p class="small">Recipes by Ritchie Roesch, Fuji X Weekly. All are for 5th-generation cameras, which includes the X100VI.</p>
 </section>
 
 <!-- SETUP -->
@@ -203,6 +269,7 @@ function prog() {{
   document.getElementById('l1pill').textContent = done === lb.length ? 'Done ✓' : done ? done + '/' + lb.length : 'Now';
   const all = uniq(x => x.dataset.k.startsWith('u:')); const d2 = all.filter(x => x.checked).length;
   bar('pall', all);
+  const rs = uniq(x => x.dataset.r); document.getElementById('l4pill').textContent = rs.filter(x => x.checked).length === rs.length ? 'Done ✓' : rs.filter(x => x.checked).length + '/' + rs.length;
   document.getElementById('setpill').textContent = d2 === all.length ? 'Done ✓' : d2 + '/' + all.length;
 }}
 load(s => {{ state = s || {{}}; boxes.forEach(b => b.checked = !!state[b.dataset.k]); prog(); }});
@@ -215,9 +282,9 @@ boxes.forEach(b => b.addEventListener('change', () => {{
 // ---- routing
 function route() {{
   const h = location.hash.slice(1) || 'home';
-  const v = h.startsWith('l1') ? 'l1' : (['send','setup'].includes(h) ? h : 'home');
+  const v = h.startsWith('l1') ? 'l1' : h.startsWith('l4') ? 'l4' : (['send','setup'].includes(h) ? h : 'home');
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
-  if (h.startsWith('l1-')) {{ const el = document.getElementById(h); if (el) el.scrollIntoView({{behavior:'smooth'}}); }}
+  if (h.startsWith('l1-') || h.startsWith('l4-')) {{ const el = document.getElementById(h); if (el) el.scrollIntoView({{behavior:'smooth'}}); }}
   else window.scrollTo(0, 0);
   if (tg) {{ v === 'home' ? tg.BackButton.hide() : tg.BackButton.show(); }}
 }}
