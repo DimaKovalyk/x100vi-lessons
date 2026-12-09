@@ -1,0 +1,75 @@
+Lesson one. The four dials that control everything.
+
+Hi, and welcome to lesson one. Today we're learning the four dials on your camera. Once you know these four, you're in control of every photo, and the camera stops guessing for you. Have the camera in your hands if you can, and the lesson page open in the app. The drawings there show where everything is.
+
+Part one. Why your first photos went wrong.
+
+Before the dials, a quick look at your first seven hundred and sixty-four photos, because they tell us exactly where to start.
+
+First, the exposure dial. That's the dial on the top right, with the numbers from minus three to plus three. In seventy-eight percent of your photos it was turned up, to plus a third, plus two thirds, plus one, sometimes even plus two. That makes everything brighter, and the first thing to go is the sky. It turns completely white, and the clouds disappear. That's why so many mountain and vineyard photos look washed out.
+
+Second, the indoor photos of the kids. Most of them were taken at one hundred and twenty-fifth of a second. That freezes a person standing still. It does not freeze a seven-year-old jumping on the sofa. That's where most of the blur comes from.
+
+Third, close-ups at the widest aperture, f two, come out a bit soft on this lens. Beautiful glow, but not crisp.
+
+The good news is that all three are fixed by settings, not by talent. You already catch real moments. Now we just give the camera better instructions.
+
+Part two. Dial one, the aperture ring.
+
+The aperture ring is the ring around the lens, closest to the camera body. It has numbers like two, two point eight, four, five point six, eight, and an A for automatic.
+
+Aperture is the size of the opening inside the lens. Think of it as the pupil of an eye. A small number, like f two, means a big opening. Lots of light comes in, and the background goes soft and blurry. A big number, like f eight, means a small opening. Less light, but almost everything is sharp, from the front to the back.
+
+So, f two for a portrait with a dreamy background. F eight for a landscape where you want the mountains and the flowers in front both sharp. For now, leave it on A.
+
+Part three. Dial two, the shutter speed dial.
+
+On top of the camera, on the left of the shutter button, is the big shutter speed dial. The numbers are fractions of a second. Two hundred and fifty means one two-hundred-and-fiftieth of a second.
+
+A fast shutter freezes movement. A slow shutter blurs it. For people walking, use at least one two-hundred-and-fiftieth. For kids running and jumping, one five-hundredth. For now, leave this dial on A as well. In a minute we'll tell the camera never to go slower than one two-hundred-and-fiftieth by itself.
+
+Part four. Dial three, ISO.
+
+ISO hides inside the same dial. Lift the outer ring of the shutter speed dial up, and turn it. ISO is how sensitive the sensor is to light. A low number, like one hundred and twenty-five, gives the cleanest picture, but needs lots of light. A high number, like sixty-four hundred, lets you shoot in a dark room, with a bit of grain.
+
+Here's the secret. A little grain on this camera looks lovely, a bit like film. Blur never looks lovely. So we'll let the ISO go up whenever the camera needs it. Leave this dial on A too.
+
+Part five. Dial four, exposure compensation.
+
+The dial on the top right. This one tells the camera: make this photo brighter, or darker, than you think it should be. Zero means trust the camera.
+
+Leave it on zero. In bright sun, try minus a third or minus two thirds. Here's why. You can always brighten dark shadows later. You can never bring back a sky that's gone pure white.
+
+So, full auto means: aperture ring on A, shutter dial on A, ISO on A, and the exposure dial on zero. Start every walk this week like that.
+
+Part six. The settings to change once.
+
+In the app there's a list called camera setup. It has every setting with the exact menu path, and boxes to tick. Here are the most important ones, the ones that fix your first photos.
+
+One. Image quality, fine plus raw. The camera then saves every photo twice. A J P E G, ready to share, and a raw file, which keeps much more detail. With raw, a white sky or a dark face can often be rescued later in Lightroom.
+
+Two. The I S O auto setting. From the factory, the camera stops at ISO eight hundred, and lets the shutter get as slow as it likes. That's the blur in your indoor photos. Set the maximum to sixty-four hundred, and the minimum shutter speed to one two-hundred-and-fiftieth.
+
+Three. Color space, s R G B. Some of your files start with an underscore. Those were shot in Adobe R G B, which looks duller on phones and websites.
+
+Four. White balance, white priority. That takes away the orange cast from lamp light at home.
+
+Five. Face and eye detection on. The camera finds faces and focuses on the nearest eye.
+
+Six. The grid, the electronic level and the histogram on screen. The grid helps you place people off center. The level keeps the sea straight. And the histogram warns you about white skies before you take the picture. If the graph is pushed hard against the right edge, the sky is gone.
+
+And one thing that isn't a setting at all. Put the lens hood on, and keep it on. It stops the hazy, washed-out look when the sun is to the side.
+
+Part seven. Your homework.
+
+One walk, about thirty minutes.
+
+First, set the four dials to auto, and tick off the settings in the app.
+
+Second, find one subject, a flower, a chair, or a person, and take the same photo at f two, f four and f eight. At home, compare the backgrounds.
+
+Third, in bright sun, take the same photo with the exposure dial at zero, and then at minus two thirds. Look at the sky in both.
+
+Fourth, every time you photograph a person, take one shot as usual. Then take two steps closer, crouch down to their eye level, and take another. Compare them at home.
+
+Then put the card in the MacBook Pro, wait for the notification, and tell me: review my new Fuji photos. I'll show you what changed, and the next lesson starts from there. Have a good walk.

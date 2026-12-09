@@ -42,6 +42,17 @@ hw = [
 hws = ''.join(f'<label class="chk"><input type="checkbox" data-k="h{i}" data-l="1"><span class="tick"></span><span class="ct">{t}</span></label>'
               for i, t in enumerate(hw))
 
+AUD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'audio')
+def player(src, title):
+    import subprocess
+    f = os.path.join(AUD, src); mins = '?'
+    if os.path.exists(f):
+        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f],
+                                 capture_output=True, text=True).stdout or 0)
+        mins = str(max(1, round(d / 60)))
+    return (f'<div class="aud"><div class="at">🎧 <b>{title}</b> <small>{mins} min</small></div>'
+            f'<audio controls preload="none" src="audio/{src}"></audio></div>')
+
 def fig(svg, cap):
     return f'<figure class="dia" onclick="zoom(this)">{svg}<figcaption>{cap} · tap to enlarge</figcaption></figure>'
 
@@ -104,6 +115,8 @@ h3 {{ margin: 6px 0 2px; font-size: 16px; }}
 .rt th {{ text-align: left; color: var(--hint); font-weight: 600; font-size: 12px; padding: 5px 8px 5px 0; vertical-align: top; width: 42%; }}
 .rt td {{ padding: 5px 0; font-weight: 700; border-bottom: 1px solid rgba(128,128,128,.15); }}
 .rc .chk {{ background: var(--bg); }}
+.aud {{ background: var(--card); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }}
+.aud audio {{ width: 100%; margin-top: 6px; }} .at small {{ color: var(--hint); }}
 .ct small {{ display: block; color: var(--hint); font-size: 13px; }}
 .prog {{ height: 8px; border-radius: 9px; background: var(--card); overflow: hidden; margin: 6px 0; }}
 .prog i {{ display: block; height: 100%; background: var(--acc); width: 0; transition: width .3s; }}
@@ -122,13 +135,15 @@ ol.steps {{ padding-left: 22px; }} ol.steps li {{ margin: 6px 0; }}
 <section class="view on" id="v-home">
 <div class="kick">Fujifilm X100VI</div>
 <h1>Camera lessons</h1>
-<p class="lead">One lesson a week. Do the homework, send Matthew your photos, get a review and the next lesson.</p>
+<p class="lead">One lesson at a time. Listen, do the homework walk, put the card in the MacBook Pro and ask Claude for a review. The next lesson is built on your photos.</p>
+{player("00-welcome.mp3", "Welcome: how the course works")}
 <a class="card" href="#l1"><span class="pill" id="l1pill">Now</span><b>1 · The four dials</b><small>Where everything is, full auto, the 9 settings to fix</small></a>
 <a class="card" href="#setup"><span class="pill" id="setpill">0/{nsetup}</span><b>⚙️ Camera setup</b><small>Every setting to change once, incl. RAW, with the exact menu path</small></a>
 <a class="card" href="#send"><b>📤 Photos and reviews</b><small>Card into the Pro → iCloud → review</small></a>
 <div class="card off"><b>2 · Focus for moving kids</b><small>Unlocks after Lesson 1 homework</small></div>
 <div class="card off"><b>3 · Light</b><small>Golden hour, backlight, window light</small></div>
 <a class="card" href="#l4"><span class="pill" id="l4pill">0/7</span><b>4 · Film recipes</b><small>Cyprus and Budapest Christmas looks, saved to C1–C7</small></a>
+<div class="card"><b>★ Bonus: 10 tips for better pictures</b><small>Perspective, angles, light and timing</small>{player("90-better-pictures.mp3", "Listen")}</div>
 <div class="card off"><b>5 · Composition</b><small>Closer, lower, thirds, layers</small></div>
 <div class="card off"><b>6 · Editing in Lightroom</b><small>RAW basics on your best shots</small></div>
 </section>
@@ -138,6 +153,7 @@ ol.steps {{ padding-left: 22px; }} ol.steps li {{ margin: 6px 0; }}
 <div class="kick">Lesson 1</div>
 <h1>The four dials that control everything</h1>
 <p class="lead">Every important setting is on a physical dial. Learn these four and you control the camera.</p>
+{player("01-four-dials.mp3", "Lesson 1")}
 <div class="legend"><i style="background:{G.OR}"></i>Lesson 1 dials<i style="background:{G.BL}"></i>Every day<i style="background:{G.GR}"></i>Good to know</div>
 <nav class="chips"><a href="#l1-top">Top</a><a href="#l1-front">Front</a><a href="#l1-back">Back</a><a href="#l1-dials">Dials</a><a href="#l1-set">Settings</a><a href="#l1-hw">Homework</a></nav>
 
@@ -176,6 +192,7 @@ You choose the background blur and the camera does the rest.</div>
 <h1>Film recipes</h1>
 <p class="lead">A recipe is a set of in-camera settings that makes your JPEGs look like a classic film: colour, contrast and grain baked in,
 no editing. Your RAW file stays neutral, so you can always change your mind in Lightroom.</p>
+{player("04-film-recipes.mp3", "Lesson 4")}
 <nav class="chips"><a href="#l4-save">How to save</a><a href="#l4-cy">☀️ Cyprus</a><a href="#l4-bp">🎄 Budapest</a><a href="#l4-tips">Tips</a></nav>
 
 <h2 id="l4-save">Save a recipe into a slot (C1–C7)</h2>
@@ -235,15 +252,17 @@ update the firmware: MENU → SET UP → USER SETTING → FIRMWARE UPGRADE shows
 <li>Wait for the <b>"Fuji import done"</b> notification. New photos go to <b>iCloud Drive › Fuji › Shoots › date</b>
 and sync to your phone (Files app).</li>
 <li>Eject the card. The photos stay on it until you format it in the camera.</li>
-<li>Tell Claude on the Pro: <b>"review my new Fuji photos"</b>. You get sorting, what works, what to fix,
+<li>Open a Claude session on the Pro and say: <b>"review my new Fuji photos"</b>. You get sorting, what works, what to fix,
 retouched keepers and the next lesson.</li>
 </ol>
 <div class="box">Format the card in the camera only <b>after</b> you've seen "Fuji import done":
 MENU → SET UP → USER SETTING → FORMAT.</div>
-<h2>Quick check from the phone (optional)</h2>
-<p>Only if the photos are already on your phone (XApp with RESIZE IMAGE FOR SMARTPHONE → ON). In Matthew's chat: 📎 → <b>File</b>
-(not Gallery), pick the shots, write <b>"review my photos"</b>. Gallery strips the camera settings, and full-size 20 MB files are too big for the bot.</p>
-<p><a class="card" href="#" onclick="openChat();return false"><b>Open Matthew's chat ›</b></a></p>
+<h2>Questions any time</h2>
+<p>Ask in any Claude session: "which recipe for tonight?", "how do I set the grid?", "why is this photo blurry?".
+You can also drop a few photos straight into the chat for a quick look.</p>
+<h2>How the review shapes the next lesson</h2>
+<p>Every review is saved with the shoot (<b>_REVIEW.md</b>), your keepers get retouched, and your progress is tracked.
+The next lesson starts from what the review found, with examples from your own photos.</p>
 </section>
 </main>
 

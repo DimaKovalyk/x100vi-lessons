@@ -1,0 +1,65 @@
+Lesson four. Film recipes.
+
+Hi, and welcome to lesson four. We're jumping ahead a little, because Budapest at Christmas deserves the right look. Today you'll learn what film simulations are, what a recipe is, how to save recipes into your camera, and which ones to use in Cyprus and at the Christmas markets.
+
+Part one. What a film simulation is.
+
+Fujifilm made real film for almost ninety years. Your camera carries that history inside it. A film simulation is a color style that copies one of their films. Classic Chrome has muted colors and deep shadows, a bit like old magazine photos. Classic Negative looks like a family photo album from the nineties. Eterna is soft and cinematic, made to look like movie film. Reala Ace is natural and clean.
+
+The film simulation changes the J P E G. Your raw file stays neutral, so you never lose anything by experimenting.
+
+Part two. What a recipe is.
+
+A recipe goes further. It's a full set of settings: the film simulation, plus grain, color strength, contrast in the bright and dark parts, white balance, and sharpness. Together they recreate the look of one specific film. Kodak Portra, Kodachrome, CineStill. Photographers share these recipes online. The ones in your app come from a website called Fuji X Weekly, the best known collection, and they're all made for your camera's generation.
+
+You save each recipe into a custom slot. Your camera has seven of them, C one to C seven. Then switching looks is just two button presses.
+
+Part three. Saving a recipe.
+
+First, one setting, once. In the image quality menu, find auto update custom setting, and choose disable. Otherwise, any setting you change while you're shooting quietly rewrites your recipe.
+
+Then, for each recipe. Press MENU, go to image quality setting, then edit, save custom setting. Pick a slot, for example C one. If it's empty, choose create new. Then choose edit, check. You'll see a list of settings. Go down the list, line by line, and set each one exactly as it's written on the recipe card in the app. The cards are in the same order as the camera's list, so you just follow along.
+
+White balance is the only tricky one. Choose the option on the card, for example color temperature, and turn the rear dial to the number, like fifty-two hundred. Then press the button, and move the little joystick until the screen shows the R and B numbers from the card. R is red, B is blue.
+
+At the end, choose edit custom name, and type the name of the recipe. Then tick the box in the app.
+
+To use a recipe, press the Q button, choose select custom setting, and pick the slot. The name appears on the screen.
+
+Part four. The Cyprus recipes.
+
+C one, Kodak Portra four hundred. Warm, soft, beautiful skin tones. This is your everyday recipe, especially at golden hour, in the vineyards, and for portraits of the kids.
+
+C two, Kodachrome sixty-four. Rich, deep blues and strong color. For bright midday sun, the harbour in Paphos, a blue sea against old stone.
+
+C three, Pacific Blues. Made to look like famous summer photos from Positano, on the Italian coast. Big grain, faded blues and turquoise. Perfect for beach days and white walls.
+
+C four, Kodak Gold two hundred. Warm and nostalgic, like holiday prints from the nineties. Great for sunny everyday snaps.
+
+Part five. The Budapest recipes.
+
+C five, Kodak Ultramax four hundred. A real all-rounder. Use it in the daytime, walking along the Danube, at the Parliament, inside warm cafes.
+
+C six, CineStill eight hundred T. This is the Christmas market recipe. Warm lights get soft, glowing halos, the shadows turn a little teal, and every photo looks like a still from a film. Use it after dark.
+
+C seven, Fujicolor Natura sixteen hundred. Big grain, muted colors, moody. For night crowds, lights and atmosphere.
+
+There's also a spare, CineStill eight hundred T version two, a cooler, bluer look for dusk. If you prefer it, swap it into C four before the trip.
+
+If you're short on time before Budapest, save just two: C six and C five.
+
+Part six. Tips for shooting with recipes.
+
+Many of these recipes want the exposure dial at plus a third, up to plus one. Yes, that's the opposite of lesson one. It works here because the recipes darken the bright parts on purpose. But keep an eye on the histogram. If the graph is pushed against the right edge, go back to zero.
+
+At the Christmas markets after dark, turn the aperture ring to f two, leave ISO on A, and choose C six. Put people in front of the lights of the stalls, not behind them. The lights become soft glowing circles.
+
+In snow, turn the exposure dial to plus two thirds. Otherwise the camera thinks all that white is too bright, and turns the snow grey.
+
+And don't worry if the camera pauses for a second after each shot. That's the clarity setting being calculated. It's normal.
+
+Part seven. Your homework.
+
+One day, one recipe. Pick one slot in the morning, and don't switch all day. You'll learn how that look behaves in sun, in shade and indoors. The next day, try a different one.
+
+Then put the card in the MacBook Pro, and tell me: review my new Fuji photos. Tell me which recipe you used, and we'll see which one feels like you. Enjoy Budapest.
