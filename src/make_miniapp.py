@@ -141,11 +141,16 @@ You choose the background blur and the camera does the rest.</div>
 <h1>Send photos for review</h1>
 <p class="lead">Matthew reads the settings saved inside each photo (shutter, aperture, ISO, exposure dial) to tell you what went wrong.
 That only works if Telegram doesn't compress them.</p>
-<h2>In Matthew's chat</h2>
+<h2>Once: camera setting</h2>
+<p>Your camera's photos are about 20 MB each, too big for a Telegram bot. Let the camera send a small 3 MP copy to your phone instead.
+The full-size original stays on the card for the Mac.</p>
+<label class="chk"><input type="checkbox" data-k="c0"><span class="tick"></span><span class="ct"><b>Resize Image for Smartphone → ON (3M)</b>
+<small>MENU → Network/USB Setting → Bluetooth/Smartphone Setting</small></span></label>
+<h2>Every time, in Matthew's chat</h2>
 <ol class="steps">
 <li>Tap <b>📎</b> (the paperclip).</li>
 <li>Tap <b>File</b> at the bottom. <b>Not</b> Gallery.</li>
-<li>Tap <b>Photo or Video</b> / <b>Photo Library</b>, select 10–30 shots, send.</li>
+<li>Choose <b>Photo or Video</b>, pick 10–30 shots from the camera, send.</li>
 <li>Write <b>"review my photos"</b>.</li>
 </ol>
 <div class="box"><b>Why not Gallery?</b> Gallery shrinks the photo and deletes the camera settings. The review gets much weaker.</div>
@@ -172,8 +177,8 @@ function prog() {{
     const b = boxes.filter(x => x.dataset.k[0] === p);
     document.getElementById(id).style.width = (100 * b.filter(x => x.checked).length / b.length) + '%';
   }}
-  const done = boxes.filter(x => x.checked).length;
-  document.getElementById('l1pill').textContent = done === boxes.length ? 'Done ✓' : done ? done + '/' + boxes.length : 'Now';
+  const lb = boxes.filter(x => 'sh'.includes(x.dataset.k[0])); const done = lb.filter(x => x.checked).length;
+  document.getElementById('l1pill').textContent = done === lb.length ? 'Done ✓' : done ? done + '/' + lb.length : 'Now';
 }}
 load(s => {{ state = s || {{}}; boxes.forEach(b => b.checked = !!state[b.dataset.k]); prog(); }});
 boxes.forEach(b => b.addEventListener('change', () => {{
